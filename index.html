@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OrbitLabs Download</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>OrbitLabs</h1>
+  <p id="intro">Melde dich mit deinem OrbitLabs-Account an, gib deinen Produktkey ein und lade dein Programm herunter.</p>
+
+  <form id="loginView" hidden>
+    <label>E-Mail<input id="email" type="email" autocomplete="email" required></label>
+    <label>Passwort<input id="password" type="password" autocomplete="current-password" minlength="6" required></label>
+    <button>Anmelden</button>
+    <button type="button" class="link" id="reset">Passwort vergessen</button>
+  </form>
+
+  <form id="keyView" hidden>
+    <label>Produktkey<input id="key" placeholder="ORBIT-XXXX-XXXX-XXXX" autocomplete="off" required></label>
+    <button>Key einlösen</button>
+  </form>
+
+  <section id="downloadView" hidden>
+    <p>Dein Key ist gültig.</p>
+    <a id="download" class="button" rel="noopener">Programm herunterladen</a>
+  </section>
+
+  <p id="msg" role="status">Wird geladen …</p>
+  <button type="button" class="link" id="logout" hidden>Abmelden</button>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+// Diese Regeln gehören NUR ins neue Key-Projekt
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /keys/{key} {
+      allow get: if true;   // nur wer den Key kennt; Auflisten ist gesperrt
+      allow update: if resource.data.usedBy == ""
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['usedBy'])
+        && request.resource.data.usedBy is string
+        && request.resource.data.usedBy.size() > 0;
+    }
+  }
+}
